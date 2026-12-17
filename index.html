@@ -422,9 +422,9 @@ button.cell:active { background: var(--cell-hl); transition: none; }
       <div class="group-caption">結案</div>
       <div class="form-group">
         <label class="form-row"><span class="fr-label wide" style="flex:1;width:auto">已提供結案報告</span><span class="switch"><input type="checkbox" role="switch" id="j-report" aria-label="已提供結案報告" onchange="closingTouched = true"><span class="track"></span></span></label>
-        <label class="form-row"><span class="fr-label wide" style="flex:1;width:auto">已寄出提票</span><span class="switch"><input type="checkbox" role="switch" id="j-invoice" aria-label="已寄出提票" onchange="closingTouched = true"><span class="track"></span></span></label>
+        <label class="form-row"><span class="fr-label wide" style="flex:1;width:auto">已寄出發票</span><span class="switch"><input type="checkbox" role="switch" id="j-invoice" aria-label="已寄出發票" onchange="closingTouched = true"><span class="track"></span></span></label>
       </div>
-      <div class="group-foot">成員都交稿後，結案報告或提票還沒勾完，案子會留在「待結案」，並每天出現在今日提醒。</div>
+      <div class="group-foot">成員都交稿後，結案報告或發票還沒勾完，案子會留在「待結案」，並每天出現在今日提醒。</div>
       <div class="group-caption">備註</div>
       <div class="form-group"><div class="form-row"><textarea id="j-note" placeholder="聯絡窗口、注意事項…"></textarea></div></div>
       <div class="form-group" id="j-actions">
@@ -1203,7 +1203,7 @@ function jobCard(id, job, st) {
   const closeCapsule = (field, label) =>
     `<label class="capsule done"><input type="checkbox" aria-label="${label}"${job[field] ? ' checked' : ''} onchange="toggleClosing('${esc(id)}', '${field}', this.checked)">${icon('circle', 'off')}${icon('circle-check', 'on')}${label}</label>`;
   const closing = C.closingTracked(job) || st.group !== 'done'
-    ? `<div class="cell closing-cell"><span class="caps">${closeCapsule('reportDone', '已提供結案報告')}${closeCapsule('invoiceSent', '已寄出提票')}</span></div>` : '';
+    ? `<div class="cell closing-cell"><span class="caps">${closeCapsule('reportDone', '已提供結案報告')}${closeCapsule('invoiceSent', '已寄出發票')}</span></div>` : '';
   return `<div class="list job lv-${st.group}" id="job-${esc(id)}">
     <button class="cell job-head" onclick="openJob('${esc(id)}')">${cal}
       <span class="cell-main"><span class="job-title">${esc(job.client || job.topic || '（未命名）')}</span>${sub ? `<span class="cell-sub">${sub}</span>` : ''}${meta ? `<span class="job-meta">${meta}</span>` : ''}</span>${CHEV}</button>
@@ -1270,7 +1270,7 @@ function startClosing(cur) {
 }
 const CLOSING_FLAGS = {
   reportDone: ['已標記已提供結案報告', '已取消結案報告標記'],
-  invoiceSent: ['已標記已寄出提票', '已取消提票標記']
+  invoiceSent: ['已標記已寄出發票', '已取消發票標記']
 };
 function toggleClosing(id, field, val) {
   if (!CLOSING_FLAGS[field]) return;
